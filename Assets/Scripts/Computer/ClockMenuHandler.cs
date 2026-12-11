@@ -2,6 +2,7 @@ using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class ClockMenuHandler : MonoBehaviour
@@ -79,12 +80,12 @@ public class ClockMenuHandler : MonoBehaviour
     // true if the pointer is over this object or the menu
     bool IsPointerOverMenuOrButton()
     {
-        if (EventSystem.current == null)
+        if (EventSystem.current == null || Mouse.current == null)
             return false;
 
         PointerEventData data = new PointerEventData(EventSystem.current)
         {
-            position = Input.mousePosition
+            position = Mouse.current.position.ReadValue()
         };
 
         var results = new System.Collections.Generic.List<RaycastResult>();
@@ -103,7 +104,7 @@ public class ClockMenuHandler : MonoBehaviour
     private void Update()
     {
         // click outside closes the menu
-        if (MenuIsOpen && Input.GetMouseButtonDown(0) && !IsPointerOverMenuOrButton())
+        if (MenuIsOpen && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame && !IsPointerOverMenuOrButton())
             SetMenuOpen(false);
 
         if (!useCaseTimer)

@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Localization-String-Tables-Tamil (ta)
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Localization-String-Tables-Tamil (ta)
+  m_GUID: 7bab91f39a273384db6ef3fd5fea5bbc
+  m_SerializeEntries:
+  - m_GUID: 034bf0121640a2b4eb8f9c2ad0c93b6c
+    m_Address: Computer_ta
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ta
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 1
+  m_Settings: {fileID: 11400000, guid: 6706235ce6c470e43848e7c8fad07757, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 1095762fdf5fd6e4c9cbe6cc90da1f0f, type: 2}
+    - {fileID: 11400000, guid: d2f2cc8acd6e0364b8129049e4da246b, type: 2}
+    m_SchemaDisplayOrder:
+    - Localization-String-Tables-Tamil (ta)_BundledAssetGroupSchema
+    - Localization-String-Tables-Tamil (ta)_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1
