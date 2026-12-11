@@ -1,19 +1,12 @@
+using JetBrains.Annotations;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
 public class NavegationManager : MonoBehaviour
-{
-    // modes
-    enum NavegationMode
-    {
-        MainMenu,
-        Custom,
-        Gameplay
-    }
-
-    NavegationMode currentNavMode;
+{   
 
     // menus
     [HideInInspector]
@@ -28,7 +21,7 @@ public class NavegationManager : MonoBehaviour
         SoundSystemMenu,
         PinBoardMenu
     }
-    [HideInInspector]
+   
     public Focus currentFocus;
 
     public CanvasGroup computerGroup;
@@ -42,27 +35,20 @@ public class NavegationManager : MonoBehaviour
     // buttons
     public List<Button> buttons = new List<Button>();
 
-    private void Awake()
+    // focus switch event
+    public UnityEvent OnFocusSwitch;
+
+    private void Start()
     {
-        GameManager.Instance.modeSwitchEvent.AddListener(OnModeSwitch);
+        OnModeSwitch();
     }
 
     public void OnModeSwitch()
     {
-        string mode = GameManager.Instance.currentGameMode.ToString();
 
-        if (Enum.TryParse(mode, out NavegationMode result))
-        {
-            currentNavMode = result;
-        }
-        else
-        {
-            Debug.LogWarning($"Modo '{mode}' não existe em NavegationMode.");
-        }
+        Debug.Log("Game mode changed to " + GameManager.Instance.currentGameMode.ToString());
 
-        // the navegation
-       
-        if (currentNavMode == NavegationMode.MainMenu)
+        if (GameManager.Instance.currentGameMode == GameManager.GameMode.MainMenu)
         {
             SwitchFocus(Focus.ComputerMenu);
             foreach (Button b in buttons)
@@ -71,7 +57,7 @@ public class NavegationManager : MonoBehaviour
             }
         }
 
-        if (currentNavMode == NavegationMode.Custom)
+        if (GameManager.Instance.currentGameMode == GameManager.GameMode.Custom)
         {
             SwitchFocus(Focus.OpenShot);
             foreach (Button b in buttons)
@@ -80,8 +66,9 @@ public class NavegationManager : MonoBehaviour
             }
         }
 
-        if (currentNavMode == NavegationMode.Gameplay)
+        if (GameManager.Instance.currentGameMode == GameManager.GameMode.Gameplay)
         {
+            SwitchFocus(Focus.OpenShot);
             foreach (Button b in buttons)
             {
                 b.interactable = true;
@@ -102,6 +89,8 @@ public class NavegationManager : MonoBehaviour
         SetGroupVisible(tvGroup, newFocus == Focus.TvMenu);
         SetGroupVisible(soundSystemGroup, newFocus == Focus.SoundSystemMenu);
         SetGroupVisible(pinboardGroup, newFocus == Focus.PinBoardMenu);
+
+        OnFocusSwitch.Invoke();
     }
 
     private void SetGroupVisible(CanvasGroup group, bool visible)
