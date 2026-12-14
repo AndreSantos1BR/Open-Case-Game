@@ -5,6 +5,7 @@ public class FakeCursor : MonoBehaviour
 {
     // area that the cursor is confined to
     [SerializeField] RectTransform area;
+    [SerializeField] Vector2 offset = new Vector2(-1, 0);
 
     RectTransform rect;
     Canvas canvas;
@@ -13,7 +14,7 @@ public class FakeCursor : MonoBehaviour
     {
         rect = (RectTransform)transform;
         canvas = GetComponentInParent<Canvas>().rootCanvas;
-    }   
+    }
 
     private void Update()
     {
@@ -33,6 +34,9 @@ public class FakeCursor : MonoBehaviour
         Rect r = area.rect;
         localPos.x = Mathf.Clamp(localPos.x, r.xMin, r.xMax);
         localPos.y = Mathf.Clamp(localPos.y, r.yMin, r.yMax);
+
+        // apply the offset (in the area's local space)
+        localPos += offset;
 
         // back to world space and move the cursor
         rect.position = area.TransformPoint(localPos);

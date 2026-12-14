@@ -10,14 +10,19 @@ public class ProgramIcon : MonoBehaviour
     [SerializeField] Image iconImage;
     [SerializeField] RectTransform areaForWindows;
     [SerializeField] RectTransform taskBarButtonSpace;
+    [SerializeField] float doubleClickTime = 0.4f;
     Button iconButton;
+
+
+    // time of the last click
+    float lastClickTime = -1f;
 
     private void Start()
     {
         // button
         iconButton = GetComponent<Button>();
         if (iconButton)
-            iconButton.onClick.AddListener(OpenProgram);
+            iconButton.onClick.AddListener(OnIconClick);
 
         // info/ ID
         if (thisProgram != null)
@@ -31,7 +36,7 @@ public class ProgramIcon : MonoBehaviour
     private void OnDestroy()
     {
         if (iconButton)
-            iconButton.onClick.RemoveListener(OpenProgram);
+            iconButton.onClick.RemoveListener(OnIconClick);
 
         if (thisProgram != null)
             thisProgram.programName.StringChanged -= UpdateTitle;
@@ -43,8 +48,42 @@ public class ProgramIcon : MonoBehaviour
             titleText.text = value;
     }
 
+    // needs 2 clicks in a row to open
+    void OnIconClick()
+    {
+        if (lastClickTime >= 0f && Time.unscaledTime - lastClickTime <= doubleClickTime)
+        {
+            lastClickTime = -1f;
+            OpenProgram();
+        }
+        else
+        {
+            lastClickTime = Time.unscaledTime;
+        }
+    }
+
     void OpenProgram()
     {
+
+        // check the taskbar for a button of the same program
+        if (taskBarButtonSpace)
+        {
+            foreach (TaskBarButton tb in taskBarButtonSpace.GetComponentsInChildren<TaskBarButton>())
+            {
+                if (tb.Window != null && tb.Program != null && tb.Program.IsSameAs(thisProgram))
+                {
+                    // already open: make it visible or bring to front
+                    if (tb.Window.IsMinimized)
+                        tb.Window.RestoreUp();
+                    else
+                        tb.Window.transform.SetAsLastSibling();
+
+                    return;
+                }
+            }
+        }
+
+
         if (WindowPrefab)
         {
             GameObject window = Instantiate(WindowPrefab, areaForWindows);

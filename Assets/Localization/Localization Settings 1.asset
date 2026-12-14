@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: Localization Settings 1
   m_EditorClassIdentifier: UnityEngine.dll::Unity.Localization.LocalizationSettings
   m_AvailableLocales:
-  - rid: 8539414562916007961
   - rid: 8539414562916007962
+  - rid: 8539414562916007965
+  - rid: 8539414562916007967
+  - rid: 8539414562916007961
   - rid: 8539414562916007963
   - rid: 8539414562916007964
-  - rid: 8539414562916007965
   - rid: 8539414562916007966
-  - rid: 8539414562916007967
   - rid: 8539414562916007968
   m_ProjectLocaleCode: en
   m_ResourceDatabase:
