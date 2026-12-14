@@ -24,14 +24,14 @@ MonoBehaviour:
   m_InternalBundleIdMode: 1
   m_AssetLoadMode: 0
   m_BundledAssetProviderType:
-    m_AssemblyName: 
-    m_ClassName: 
+    m_AssemblyName: Unity.ResourceManager
+    m_ClassName: UnityEngine.ResourceManagement.ResourceProviders.BundledAssetProvider
   m_AssetBundleProviderType:
-    m_AssemblyName: 
-    m_ClassName: 
+    m_AssemblyName: Unity.ResourceManager
+    m_ClassName: UnityEngine.ResourceManagement.ResourceProviders.AssetBundleProvider
   m_GroupAssetEntryProviderType:
-    m_AssemblyName: 
-    m_ClassName: 
+    m_AssemblyName: Unity.Addressables
+    m_ClassName: UnityEngine.AddressableAssets.ResourceProviders.NativeContentAssetEntryProvider
   m_ArchiveContentDirectories: 1
   m_ContentDirectoryArchiveMode: 2
   m_TargetArchiveSizeInMB: 2000
@@ -151,7 +151,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0f281ce6c11f264409eda4c1efae3481, type: 2}
   - {fileID: 11400000, guid: 456e39ff631399645937cf6e66dd0562, type: 2}
   m_ActiveProfileId: 2ff89b273113e0e44a2419a1ec290790
-  m_ContentDirectoryCatalogNameMigrated: 0
-  m_CatalogFormatMigrated: 0
-  m_ContentDirectoryArchiveModeMigrated: 0
-  m_CrcCachedBundleFlagMigrated: 0
+  m_ContentDirectoryCatalogNameMigrated: 1
+  m_CatalogFormatMigrated: 1
+  m_ContentDirectoryArchiveModeMigrated: 1
+  m_CrcCachedBundleFlagMigrated: 1

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e911f682d1f945be89041c43c3d5578d, type: 3}
+  m_Name: Localization Upgrade Map
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Upgrade.LocalizationUpgradeMap
+  m_Collections:
+  - OldCollectionGuid: 5d0ffa6e6b8265a4bb4a48c84640d4c5
+    OldCollectionName: Computer
+    NewCollectionGuid: 4e17719fffed469488ef67ad136432fb
+    NewCollectionName: Computer
+    EntryIdRemaps: []
+    PackageSmartEntryIds: 
+  m_ConvertedEveryCollection: 1

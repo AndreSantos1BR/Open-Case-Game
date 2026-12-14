@@ -1,0 +1,122 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19110, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: Smart Strings Settings
+  m_EditorClassIdentifier: UnityEngine.dll::Unity.SmartStrings.SmartStringsSettings
+  m_SmartFormatter:
+    m_SmartSettings:
+      m_CaseSensitivity: 0
+      m_Parser:
+        m_ErrorAction: 0
+        m_ConvertCharacterStringLiterals: 1
+        m_CustomSelectorChars: 
+        m_CustomOperatorChars: 
+        m_SelectorCharFilter: 0
+      m_Formatter:
+        m_ErrorAction: 0
+        m_AlignmentFillCharacter: 32
+    m_Sources:
+    - rid: 8539414562916007988
+    - rid: 8539414562916007974
+    - rid: 8539414562916007975
+    - rid: 8539414562916007976
+    - rid: 8539414562916007977
+    - rid: 8539414562916007978
+    - rid: 8539414562916007979
+    - rid: 8539414562916007980
+    m_Formatters:
+    - rid: 8539414562916007976
+    - rid: 8539414562916007981
+    - rid: 8539414562916007982
+    - rid: 8539414562916007983
+    - rid: 8539414562916007984
+    - rid: 8539414562916007985
+    - rid: 8539414562916007986
+    - rid: 8539414562916007987
+  references:
+    version: 2
+    RefIds:
+    - rid: 8539414562916007974
+      type: {class: PersistentVariablesSource, ns: Unity.SmartStrings.Extensions, asm: UnityEngine.SmartStringsModule}
+      data:
+        m_Groups: []
+    - rid: 8539414562916007975
+      type: {class: StringSource, ns: Unity.SmartStrings.Extensions, asm: UnityEngine.SmartStringsModule}
+      data:
+        m_UseInvariantCulture: 0
+    - rid: 8539414562916007976
+      type: {class: ListFormatter, ns: Unity.SmartStrings.Extensions, asm: UnityEngine.SmartStringsModule}
+      data:
+        m_Name: list
+        m_CanAutoDetect: 1
+        m_SplitChar: 124
+    - rid: 8539414562916007977
+      type: {class: DictionarySource, ns: Unity.SmartStrings.Extensions, asm: UnityEngine.SmartStringsModule}
+      data: 
+    - rid: 8539414562916007978
+      type: {class: PropertiesSource, ns: Unity.SmartStrings.Extensions, asm: UnityEngine.SmartStringsModule}
+      data: 
+    - rid: 8539414562916007979
+      type: {class: KeyValuePairSource, ns: Unity.SmartStrings.Extensions, asm: UnityEngine.SmartStringsModule}
+      data: 
+    - rid: 8539414562916007980
+      type: {class: DefaultSource, ns: Unity.SmartStrings.Extensions, asm: UnityEngine.SmartStringsModule}
+      data: 
+    - rid: 8539414562916007981
+      type: {class: PluralLocalizationFormatter, ns: Unity.SmartStrings.Extensions, asm: UnityEngine.SmartStringsModule}
+      data:
+        m_Name: plural
+        m_CanAutoDetect: 1
+        m_SplitChar: 124
+    - rid: 8539414562916007982
+      type: {class: ConditionalFormatter, ns: Unity.SmartStrings.Extensions, asm: UnityEngine.SmartStringsModule}
+      data:
+        m_Name: cond
+        m_CanAutoDetect: 1
+        m_SplitChar: 124
+    - rid: 8539414562916007983
+      type: {class: IsMatchFormatter, ns: Unity.SmartStrings.Extensions, asm: UnityEngine.SmartStringsModule}
+      data:
+        m_Name: ismatch
+        m_CanAutoDetect: 0
+        m_SplitChar: 124
+        m_RegexOptions: 0
+        m_PlaceholderNameForMatches: m
+    - rid: 8539414562916007984
+      type: {class: NullFormatter, ns: Unity.SmartStrings.Extensions, asm: UnityEngine.SmartStringsModule}
+      data:
+        m_Name: isnull
+        m_CanAutoDetect: 0
+        m_SplitChar: 124
+    - rid: 8539414562916007985
+      type: {class: ChooseFormatter, ns: Unity.SmartStrings.Extensions, asm: UnityEngine.SmartStringsModule}
+      data:
+        m_Name: choose
+        m_CanAutoDetect: 0
+        m_SplitChar: 124
+        m_CaseSensitivity: 0
+    - rid: 8539414562916007986
+      type: {class: SubStringFormatter, ns: Unity.SmartStrings.Extensions, asm: UnityEngine.SmartStringsModule}
+      data:
+        m_Name: substr
+        m_CanAutoDetect: 0
+        m_SplitChar: 44
+        m_NullDisplayString: (null)
+        m_OutOfRangeBehavior: 0
+    - rid: 8539414562916007987
+      type: {class: DefaultFormatter, ns: Unity.SmartStrings.Extensions, asm: UnityEngine.SmartStringsModule}
+      data:
+        m_Name: d
+        m_CanAutoDetect: 1
+    - rid: 8539414562916007988
+      type: {class: ModuleReflectionSource, ns: UnityEngine.Localization.Upgrade, asm: Unity.Localization}
+      data: 

@@ -17,11 +17,11 @@ MonoBehaviour:
   - rid: 8539414500783423564
   - rid: 8539414500783423565
   m_AvailableLocales:
-    rid: 8539414500783423566
+    rid: 8539414562916007989
   m_AssetDatabase:
-    rid: 8539414500783423567
+    rid: 8539414562916007990
   m_StringDatabase:
-    rid: 8539414500783423568
+    rid: 8539414562916007991
   m_Metadata:
     m_Items: []
   m_ProjectLocaleIdentifier:
@@ -45,35 +45,6 @@ MonoBehaviour:
       data:
         m_LocaleId:
           m_Code: en
-    - rid: 8539414500783423566
-      type: {class: LocalesProvider, ns: UnityEngine.Localization.Settings, asm: Unity.Localization}
-      data: 
-    - rid: 8539414500783423567
-      type: {class: LocalizedAssetDatabase, ns: UnityEngine.Localization.Settings, asm: Unity.Localization}
-      data:
-        m_DefaultTableReference:
-          m_TableCollectionName: 
-        m_CustomTableProvider:
-          rid: -2
-        m_CustomTablePostprocessor:
-          rid: -2
-        m_AsynchronousBehaviour: 0
-        m_UseFallback: 0
-    - rid: 8539414500783423568
-      type: {class: LocalizedStringDatabase, ns: UnityEngine.Localization.Settings, asm: Unity.Localization}
-      data:
-        m_DefaultTableReference:
-          m_TableCollectionName: 
-        m_CustomTableProvider:
-          rid: -2
-        m_CustomTablePostprocessor:
-          rid: -2
-        m_AsynchronousBehaviour: 0
-        m_UseFallback: 0
-        m_MissingTranslationState: 1
-        m_NoTranslationFoundMessage: No translation found for '{key}' in {table.TableCollectionName}
-        m_SmartFormat:
-          rid: 8539414500783423569
     - rid: 8539414500783423569
       type: {class: SmartFormatter, ns: UnityEngine.Localization.SmartFormat, asm: Unity.Localization}
       data:
@@ -205,3 +176,34 @@ MonoBehaviour:
         - default
         - d
         - 
+    - rid: 8539414562916007989
+      type: {class: UpgradedLocalesProvider, ns: UnityEngine.Localization.Upgrade, asm: Unity.Localization}
+      data: 
+    - rid: 8539414562916007990
+      type: {class: UpgradedAssetDatabase, ns: UnityEngine.Localization.Upgrade, asm: Unity.Localization}
+      data:
+        m_DefaultTableReference:
+          m_TableCollectionName: 
+        m_CustomTableProvider:
+          rid: -2
+        m_CustomTablePostprocessor:
+          rid: -2
+        m_AsynchronousBehaviour: 0
+        m_UseFallback: 0
+        m_UpgradeMap: {fileID: 11400000, guid: 4a59b5e4bc3d524479ca1815abd47504, type: 2}
+    - rid: 8539414562916007991
+      type: {class: UpgradedStringDatabase, ns: UnityEngine.Localization.Upgrade, asm: Unity.Localization}
+      data:
+        m_DefaultTableReference:
+          m_TableCollectionName: 
+        m_CustomTableProvider:
+          rid: -2
+        m_CustomTablePostprocessor:
+          rid: -2
+        m_AsynchronousBehaviour: 0
+        m_UseFallback: 0
+        m_MissingTranslationState: 1
+        m_NoTranslationFoundMessage: No translation found for '{key}' in {table.TableCollectionName}
+        m_SmartFormat:
+          rid: 8539414500783423569
+        m_UpgradeMap: {fileID: 11400000, guid: 4a59b5e4bc3d524479ca1815abd47504, type: 2}

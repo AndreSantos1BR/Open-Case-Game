@@ -1,0 +1,161 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19400, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: Localization Settings 1
+  m_EditorClassIdentifier: UnityEngine.dll::Unity.Localization.LocalizationSettings
+  m_AvailableLocales:
+  - rid: 8539414562916007961
+  - rid: 8539414562916007962
+  - rid: 8539414562916007963
+  - rid: 8539414562916007964
+  - rid: 8539414562916007965
+  - rid: 8539414562916007966
+  - rid: 8539414562916007967
+  - rid: 8539414562916007968
+  m_ProjectLocaleCode: en
+  m_ResourceDatabase:
+    rid: 8539414562916007936
+  m_StartupSelectors:
+  - rid: 8539414562916007937
+  - rid: 8539414562916007938
+  m_PreferredLoading: 0
+  m_SmartStringsSettings: {fileID: 11400000, guid: cef2ffebdc737214fa114b33ff326e58, type: 2}
+  m_PreloadBehavior: 1
+  m_PreloadTables: []
+  m_DeferInitialization: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 8539414562916007936
+      type: {class: ResourceDatabase, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_AssetProvider:
+          m_Providers:
+          - rid: 8539414562916007969
+          m_Selected:
+            rid: 8539414562916007969
+    - rid: 8539414562916007937
+      type: {class: CommandLineLocaleSelector, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_CommandLineArgument: -language=
+    - rid: 8539414562916007938
+      type: {class: SystemLocaleSelector, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data: 
+    - rid: 8539414562916007961
+      type: {class: Locale, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_Code: zh
+        m_LocaleName: Chinese (Simplified) (zh)
+        m_FallbackCode: 
+        m_Enabled: 1
+    - rid: 8539414562916007962
+      type: {class: Locale, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_Code: en
+        m_LocaleName: English (en)
+        m_FallbackCode: 
+        m_Enabled: 1
+    - rid: 8539414562916007963
+      type: {class: Locale, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_Code: de
+        m_LocaleName: German (de)
+        m_FallbackCode: 
+        m_Enabled: 1
+    - rid: 8539414562916007964
+      type: {class: Locale, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_Code: ko
+        m_LocaleName: Korean (ko)
+        m_FallbackCode: 
+        m_Enabled: 1
+    - rid: 8539414562916007965
+      type: {class: Locale, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_Code: pt-BR
+        m_LocaleName: Portuguese (Brazil) (pt-BR)
+        m_FallbackCode: 
+        m_Enabled: 1
+    - rid: 8539414562916007966
+      type: {class: Locale, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_Code: ru
+        m_LocaleName: Russian (ru)
+        m_FallbackCode: 
+        m_Enabled: 1
+    - rid: 8539414562916007967
+      type: {class: Locale, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_Code: es
+        m_LocaleName: Spanish (es)
+        m_FallbackCode: 
+        m_Enabled: 1
+    - rid: 8539414562916007968
+      type: {class: Locale, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_Code: ta
+        m_LocaleName: Tamil (ta)
+        m_FallbackCode: 
+        m_Enabled: 1
+    - rid: 8539414562916007969
+      type: {class: ReferencedAssetProvider, ns: Unity.Localization.Providers, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_ByAddress:
+        - key: 4e17719fffed469488ef67ad136432fb_de
+          value: {fileID: 11400000, guid: 47b6298759302d94283ee9c2887debb7, type: 2}
+        - key: 4e17719fffed469488ef67ad136432fb_en
+          value: {fileID: 11400000, guid: b216593bff2bdcd4098046cd4056ddfc, type: 2}
+        - key: 4e17719fffed469488ef67ad136432fb_es
+          value: {fileID: 11400000, guid: 7576c0a31ad4d4747bc6db310406f88f, type: 2}
+        - key: 4e17719fffed469488ef67ad136432fb_ko
+          value: {fileID: 11400000, guid: 702a85d0a1d51364db545d0243e72b6e, type: 2}
+        - key: 4e17719fffed469488ef67ad136432fb_pt-BR
+          value: {fileID: 11400000, guid: fdc0f6d8c12015e4389346b0a3a47d85, type: 2}
+        - key: 4e17719fffed469488ef67ad136432fb_ru
+          value: {fileID: 11400000, guid: 7c84918000c98724898e6f1d99c02ab2, type: 2}
+        - key: 4e17719fffed469488ef67ad136432fb_ta
+          value: {fileID: 11400000, guid: 6c81f90acb8e6c74eb26ceedae84e324, type: 2}
+        - key: 4e17719fffed469488ef67ad136432fb_zh
+          value: {fileID: 11400000, guid: 7dbc6cc7edde19247a274c3f8396447f, type: 2}
+        - key: Computer_de
+          value: {fileID: 11400000, guid: 47b6298759302d94283ee9c2887debb7, type: 2}
+        - key: Computer_en
+          value: {fileID: 11400000, guid: b216593bff2bdcd4098046cd4056ddfc, type: 2}
+        - key: Computer_es
+          value: {fileID: 11400000, guid: 7576c0a31ad4d4747bc6db310406f88f, type: 2}
+        - key: Computer_ko
+          value: {fileID: 11400000, guid: 702a85d0a1d51364db545d0243e72b6e, type: 2}
+        - key: Computer_pt-BR
+          value: {fileID: 11400000, guid: fdc0f6d8c12015e4389346b0a3a47d85, type: 2}
+        - key: Computer_ru
+          value: {fileID: 11400000, guid: 7c84918000c98724898e6f1d99c02ab2, type: 2}
+        - key: Computer_ta
+          value: {fileID: 11400000, guid: 6c81f90acb8e6c74eb26ceedae84e324, type: 2}
+        - key: Computer_zh
+          value: {fileID: 11400000, guid: 7dbc6cc7edde19247a274c3f8396447f, type: 2}
+        m_OwnedAddresses:
+        - 4e17719fffed469488ef67ad136432fb_de
+        - 4e17719fffed469488ef67ad136432fb_en
+        - 4e17719fffed469488ef67ad136432fb_es
+        - 4e17719fffed469488ef67ad136432fb_ko
+        - 4e17719fffed469488ef67ad136432fb_pt-BR
+        - 4e17719fffed469488ef67ad136432fb_ru
+        - 4e17719fffed469488ef67ad136432fb_ta
+        - 4e17719fffed469488ef67ad136432fb_zh
+        - Computer_de
+        - Computer_en
+        - Computer_es
+        - Computer_ko
+        - Computer_pt-BR
+        - Computer_ru
+        - Computer_ta
+        - Computer_zh

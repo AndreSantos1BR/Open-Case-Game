@@ -14,14 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
   m_GroupName: Localization-String-Tables-Hindi (India)
   m_GUID: d099d53aee139f64f900b9cad7ca2916
-  m_SerializeEntries:
-  - m_GUID: 78123e9257cedcb4ca41a3df98470af6
-    m_Address: Computer_hi-IN
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale-hi-IN
-    FlaggedDuringContentUpdateRestriction: 0
-    m_FolderGuid: 
+  m_SerializeEntries: []
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: 6706235ce6c470e43848e7c8fad07757, type: 2}
   m_SchemaSet:

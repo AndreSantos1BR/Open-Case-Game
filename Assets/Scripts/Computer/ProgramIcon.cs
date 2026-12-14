@@ -1,50 +1,57 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.Localization;
 using UnityEngine.UI;
 
 public class ProgramIcon : MonoBehaviour
 {
-    [SerializeField] GameObject programPrefab;
-    [SerializeField] LocalizedString programName;
-    [SerializeField] TextMeshProUGUI title;
+    [SerializeField] Program thisProgram;
+    [SerializeField] GameObject WindowPrefab;
+    [SerializeField] TextMeshProUGUI titleText;
+    [SerializeField] Image iconImage;
+    [SerializeField] RectTransform areaForWindows;
+    [SerializeField] RectTransform taskBarButtonSpace;
     Button iconButton;
-    [SerializeField] RectTransform programSpace;
 
     private void Start()
     {
+        // button
         iconButton = GetComponent<Button>();
-
         if (iconButton)
             iconButton.onClick.AddListener(OpenProgram);
-    }
 
-    private void OnEnable()
-    {
-        // updates the title now and when the language changes
-        programName.StringChanged += UpdateTitle;
-    }
-
-    private void OnDisable()
-    {
-        programName.StringChanged -= UpdateTitle;
+        // info/ ID
+        if (thisProgram != null)
+        {
+            iconImage.sprite = thisProgram.programIcon;
+            // updates on locale Change
+            thisProgram.programName.StringChanged += UpdateTitle;
+        }
     }
 
     private void OnDestroy()
     {
         if (iconButton)
             iconButton.onClick.RemoveListener(OpenProgram);
+
+        if (thisProgram != null)
+            thisProgram.programName.StringChanged -= UpdateTitle;
     }
 
-    void UpdateTitle(string value)
+    void UpdateTitle(string value) // update on Locale Change
     {
-        if (title)
-            title.text = value;
+        if (titleText)
+            titleText.text = value;
     }
 
     void OpenProgram()
     {
-        if (programPrefab)
-            Instantiate(programPrefab, programSpace);
+        if (WindowPrefab)
+        {
+            GameObject window = Instantiate(WindowPrefab, areaForWindows);
+            WindowBehavior wBehavior = window.GetComponent<WindowBehavior>();
+
+            if (wBehavior)
+                wBehavior.FillWindowInfo(thisProgram, taskBarButtonSpace);
+        }
     }
 }

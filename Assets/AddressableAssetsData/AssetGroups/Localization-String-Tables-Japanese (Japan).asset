@@ -14,14 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
   m_GroupName: Localization-String-Tables-Japanese (Japan)
   m_GUID: a83a5f9242d25f146a7507753ac52487
-  m_SerializeEntries:
-  - m_GUID: 8316b18a5ff7ab44aa3275d109daea07
-    m_Address: Computer_ja-JP
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale-ja-JP
-    FlaggedDuringContentUpdateRestriction: 0
-    m_FolderGuid: 
+  m_SerializeEntries: []
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: 6706235ce6c470e43848e7c8fad07757, type: 2}
   m_SchemaSet:
