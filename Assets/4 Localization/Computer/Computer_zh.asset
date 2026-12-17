@@ -10,45 +10,53 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 19402, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: Computer_ta
+  m_Name: Computer_zh
   m_EditorClassIdentifier: UnityEngine.dll::Unity.Localization.ResourceTable
-  m_LocaleCode: ta
+  m_LocaleCode: zh
   m_SharedData: {fileID: 11400000, guid: 87973bdd2b5cba5419cb22b1c3e361f1, type: 2}
   m_Metadata:
     m_Items: []
   m_Entries:
-  - rid: 8539414562916007970
-  - rid: 8539414562916007971
-  - rid: 8539414562916007972
-  - rid: 8539414562916008073
+  - rid: 8539414562916007940
+  - rid: 8539414562916007941
+  - rid: 8539414562916007942
+  - rid: 8539414562916008066
+  - rid: 8539414595460661325
   references:
     version: 2
     RefIds:
-    - rid: 8539414562916007970
+    - rid: 8539414562916007940
       type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
       data:
         m_KeyId: 27841609728
         m_Metadata:
           m_Items: []
-        m_Value: "\u0B89\u0BA3\u0BCD\u0BAE\u0BC8\u0BAF\u0BBE\u0BA9 \u0BA8\u0BC7\u0BB0\u0BA4\u0BCD\u0BA4\u0BC8\u0B95\u0BCD \u0B95\u0BBE\u0B9F\u0BCD\u0B9F\u0BC1"
-    - rid: 8539414562916007971
+        m_Value: "\u663E\u793A\u5B9E\u65F6"
+    - rid: 8539414562916007941
       type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
       data:
         m_KeyId: 172318605312
         m_Metadata:
           m_Items: []
-        m_Value: "24 \u0BAE\u0BA3\u0BBF\u0BA8\u0BC7\u0BB0 \u0B95\u0B9F\u0BBF\u0B95\u0BBE\u0BB0\u0BAE\u0BCD"
-    - rid: 8539414562916007972
+        m_Value: "24 \u5C0F\u65F6\u5236"
+    - rid: 8539414562916007942
       type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
       data:
         m_KeyId: 205000622080
         m_Metadata:
           m_Items: []
-        m_Value: "\u0BB7\u0BCB \u0B95\u0BC7\u0BB8\u0BCD \u0B9F\u0BC8\u0BAE\u0BB0\u0BCD "
-    - rid: 8539414562916008073
+        m_Value: "\u663E\u793A\u6848\u4F8B\u8BA1\u65F6\u5668 "
+    - rid: 8539414562916008066
       type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
       data:
         m_KeyId: 23907795546112
+        m_Metadata:
+          m_Items: []
+        m_Value: 
+    - rid: 8539414595460661325
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 521087442563072
         m_Metadata:
           m_Items: []
         m_Value: 

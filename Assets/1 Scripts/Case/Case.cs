@@ -1,3 +1,4 @@
+
 using System;
 using System.Collections.Generic;
 using TMPro;
@@ -61,8 +62,6 @@ public class Case : ScriptableObject
     public enum CaseTags
     {
         None = 0,
-
-        // content
         ReadingHeavy = 1 << 0,
         StoryHeavy = 1 << 1,
         Puzzle = 1 << 2,
@@ -73,14 +72,10 @@ public class Case : ScriptableObject
         Emotional = 1 << 7,
         Atmospheric = 1 << 8,
         PlotTwist = 1 << 9,
-        Cryptic = 1 << 10,      // ciphers, codes
-
-        // length
+        Cryptic = 1 << 10,
         Short = 1 << 11,
         Medium = 1 << 12,
         Long = 1 << 13,
-
-        // mood
         Relaxing = 1 << 14,
         Tense = 1 << 15,
         Creepy = 1 << 16
@@ -108,19 +103,15 @@ public class Case : ScriptableObject
     public List<AudioRecordings> CaseRecordings;
     public List<VideoRecordings> CaseVideos;
     public List<Reports> CaseReports;
-    public List<Suspect> CaseSuspects;
-    public List<WebSite> CaseWebSites;
 
-    // dialogue tree (flat list, messages link to each other by id)
+    public List<Suspect> CaseSuspects;
+    public List<WebPage> CaseWebSites;
+
     [Header("Dialogue")]
     public List<Message> CaseMessages;
 
-    // sounds to be triggered by events
     [Header("Sounds and Events")]
     public List<CaseSound> CaseSounds;
-
-    // events can be triggered by listening to AudioRecordings, watching VideoRecordings,
-    // reading Reports or websites and getting responses
     public List<CaseEvent> CaseEvents;
 
     [Header("Culprit")]
@@ -128,17 +119,36 @@ public class Case : ScriptableObject
 
     #region lookups
 
-    public AudioRecordings GetRecording(string id) => CaseRecordings.Find(x => x.id == id);
-    public VideoRecordings GetVideo(string id) => CaseVideos.Find(x => x.id == id);
-    public Reports GetReport(string id) => CaseReports.Find(x => x.id == id);
-    public WebSite GetWebSite(string id) => CaseWebSites.Find(x => x.id == id);
-    public Message GetMessage(string id) => CaseMessages.Find(x => x.id == id);
-    public CaseSound GetSound(string id) => CaseSounds.Find(x => x.id == id);
+    public AudioRecordings GetRecording(string id) =>
+        CaseRecordings?.Find(x => x != null && x.id == id);
 
-    // all events that fire for this trigger
-    public List<CaseEvent> GetEvents(CaseEvent.TriggerType type, string triggerId)
+    public VideoRecordings GetVideo(string id) =>
+        CaseVideos?.Find(x => x != null && x.id == id);
+
+    public Reports GetReport(string id) =>
+        CaseReports?.Find(x => x != null && x.id == id);
+
+    public WebPage GetWebSite(string id) =>
+        CaseWebSites?.Find(x => x != null && x.id == id);
+
+    public Message GetMessage(string id) =>
+        CaseMessages?.Find(x => x != null && x.id == id);
+
+    public CaseSound GetSound(string id) =>
+        CaseSounds?.Find(x => x != null && x.id == id);
+
+    // All events that fire for this trigger.
+    public List<CaseEvent> GetEvents(
+        CaseEvent.TriggerType type,
+        string triggerId)
     {
-        return CaseEvents.FindAll(e => e.trigger == type && e.triggerId == triggerId);
+        if (CaseEvents == null)
+            return new List<CaseEvent>();
+
+        return CaseEvents.FindAll(e =>
+            e != null &&
+            e.trigger == type &&
+            e.triggerId == triggerId);
     }
 
     #endregion
@@ -149,10 +159,10 @@ public class Case : ScriptableObject
 [Serializable]
 public class AudioRecordings
 {
-    public string id; // unique, used by unlocks and events
+    public string id;
     public string recordingName;
     public AudioClip theRecording;
-    public bool unlockedByDefault;
+    public bool unlockedByDefault = true;
 }
 
 [Serializable]
@@ -161,13 +171,12 @@ public class VideoRecordings
     public string id;
     public string recordingName;
     public VideoClip theRecording;
-    public bool unlockedByDefault;
+    public bool unlockedByDefault = true;
 }
 
 [Serializable]
 public class Reports
 {
-    // template decides the paper background and font
     public enum Template
     {
         None,
@@ -182,16 +191,15 @@ public class Reports
     public string id;
     public Template template;
 
-    // look of the paper
     public Sprite paperBackground;
     public TMP_FontAsset font;
 
     public string title;
 
-    // might be multiple depending on the template (ex: lab report: result + notes)
-    [TextArea(3, 10)] public List<string> texts;
+    [TextArea(3, 10)]
+    public List<string> texts;
 
-    public bool unlockedByDefault;
+    public bool unlockedByDefault = true;
 }
 
 #endregion
@@ -216,17 +224,20 @@ public class Suspect
     public string race;
     public string nationality;
     public string occupation;
-    [TextArea(2, 6)] public string notes;
+
+    [TextArea(2, 6)]
+    public string notes;
+
     public bool isGuilty;
 }
 
 [Serializable]
-public class WebSite
+public class WebPage
 {
     public enum Host
     {
         WikItAll,
-        FaceLook,
+        Facekut,
         GarageSale,
         ICSTNews,
         GhostWatch
@@ -235,15 +246,106 @@ public class WebSite
     public string id;
     public Host host;
     public string title;
-    [TextArea(3, 10)] public string textContent;
+
+    // All web pages are available by default.
+    public WikItAllData wikItAll;
+    public FacekutData facekut;
+    public GarageSaleData garageSale;
+    public ArticleData icstNews;
+    public ArticleData ghostWatch;
+
+    [Header("Search Keywords")]
+    public List<string> keywords;
+
+    public string GetTitle()
+    {
+        if (host == Host.Facekut &&
+            facekut != null &&
+            !string.IsNullOrEmpty(facekut.name))
+        {
+            return facekut.name;
+        }
+
+        return title;
+    }
+}
+
+#region website data
+
+[Serializable]
+public class MediaPageData
+{
+    public List<Sprite> pictures;
+    public List<VideoClip> videos;
+}
+
+[Serializable]
+public class WikItAllData : MediaPageData
+{
+    public string category;
+    public string author;
+
+    [TextArea(3, 10)]
+    public string content;
+
+    public List<string> topics;
+}
+
+[Serializable]
+public class FacekutData
+{
+    public string name;
+    public List<string> friends;
+    public int age;
+    public string school;
+    public List<string> interests;
+    public List<Sprite> photos;
+
+    [TextArea(2, 6)]
+    public string aboutMe;
+
+    public string city;
+    public string status;
+    public List<FacekutPost> posts;
+}
+
+[Serializable]
+public class FacekutPost
+{
+    [TextArea(2, 6)]
+    public string text;
+
     public VideoClip video;
     public Sprite image;
-    public bool unlockedByDefault;
 }
+
+[Serializable]
+public class GarageSaleData : MediaPageData
+{
+    [TextArea(2, 6)]
+    public string description;
+
+    public float price;
+    public string contactInfo;
+    public string country;
+    public string city;
+    public string category;
+}
+
+[Serializable]
+public class ArticleData : MediaPageData
+{
+    public string author;
+    public string date;
+
+    [TextArea(3, 10)]
+    public string content;
+}
+
+#endregion
 
 #region dialogue tree
 
-// what a message / response unlocks, by id
 [Serializable]
 public class Unlocks
 {
@@ -251,28 +353,31 @@ public class Unlocks
     public List<string> videoIds;
     public List<string> reportIds;
     public List<string> webSiteIds;
-    public List<string> messageIds; // more messages the player can send
+    public List<string> messageIds;
 }
 
 [Serializable]
 public class Message
 {
     public string id;
-    public bool unlockedByDefault; // initial messages
-    [TextArea(2, 5)] public string message;
-    public Response response; // the response it gets
+    public bool unlockedByDefault;
+
+    [TextArea(2, 5)]
+    public string message;
+
+    public Response response;
 }
 
 [Serializable]
 public class Response
 {
     public Correspondent correspondent;
-    [TextArea(2, 6)] public string text;
 
-    // time it takes to get the response (seconds)
+    [TextArea(2, 6)]
+    public string text;
+
     public float responseTime = 3f;
 
-    // what the response unlocks (including possible next messages)
     public Unlocks unlocks;
 }
 
@@ -288,7 +393,7 @@ public class Correspondent
     }
 
     public Type type;
-    public string customName; // only used if type is Custom
+    public string customName;
 
     public string GetName()
     {
@@ -305,7 +410,9 @@ public class CaseSound
 {
     public string id;
     public AudioClip clip;
-    [Range(0f, 1f)] public float volume = 1f;
+
+    [Range(0f, 1f)]
+    public float volume = 1f;
 }
 
 [Serializable]
@@ -322,13 +429,16 @@ public class CaseEvent
 
     public string eventName;
 
-    // what triggers it: the type + the id of the item
+    [Header("Trigger")]
     public TriggerType trigger;
     public string triggerId;
 
-    // what happens
-    public Unlocks unlocks;
+    [Header("Evidence Unlocked")]
+    public Unlocks unlocks = new Unlocks();
+
+    [Header("Sounds")]
     public List<string> soundIds;
+
     public bool onlyOnce = true;
 }
 

@@ -10,45 +10,53 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 19402, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: Computer_zh
+  m_Name: Computer_pt-BR
   m_EditorClassIdentifier: UnityEngine.dll::Unity.Localization.ResourceTable
-  m_LocaleCode: zh
+  m_LocaleCode: pt-BR
   m_SharedData: {fileID: 11400000, guid: 87973bdd2b5cba5419cb22b1c3e361f1, type: 2}
   m_Metadata:
     m_Items: []
   m_Entries:
-  - rid: 8539414562916007940
-  - rid: 8539414562916007941
-  - rid: 8539414562916007942
-  - rid: 8539414562916008066
+  - rid: 8539414562916007952
+  - rid: 8539414562916007953
+  - rid: 8539414562916007954
+  - rid: 8539414562916008070
+  - rid: 8539414595460661323
   references:
     version: 2
     RefIds:
-    - rid: 8539414562916007940
+    - rid: 8539414562916007952
       type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
       data:
         m_KeyId: 27841609728
         m_Metadata:
           m_Items: []
-        m_Value: "\u663E\u793A\u5B9E\u65F6"
-    - rid: 8539414562916007941
+        m_Value: Mostrar tempo real
+    - rid: 8539414562916007953
       type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
       data:
         m_KeyId: 172318605312
         m_Metadata:
           m_Items: []
-        m_Value: "24 \u5C0F\u65F6\u5236"
-    - rid: 8539414562916007942
+        m_Value: "Rel\xF3gio de 24 horas"
+    - rid: 8539414562916007954
       type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
       data:
         m_KeyId: 205000622080
         m_Metadata:
           m_Items: []
-        m_Value: "\u663E\u793A\u6848\u4F8B\u8BA1\u65F6\u5668 "
-    - rid: 8539414562916008066
+        m_Value: "Mostrar cron\xF4metro de caso "
+    - rid: 8539414562916008070
       type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
       data:
         m_KeyId: 23907795546112
         m_Metadata:
           m_Items: []
-        m_Value: 
+        m_Value: Calculadora
+    - rid: 8539414595460661323
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 521087442563072
+        m_Metadata:
+          m_Items: []
+        m_Value: "P\xFAblique P\xE1gina na Web"

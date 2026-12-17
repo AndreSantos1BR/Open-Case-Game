@@ -10,45 +10,53 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 19402, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: Computer_es
+  m_Name: Computer_en
   m_EditorClassIdentifier: UnityEngine.dll::Unity.Localization.ResourceTable
-  m_LocaleCode: es
+  m_LocaleCode: en
   m_SharedData: {fileID: 11400000, guid: 87973bdd2b5cba5419cb22b1c3e361f1, type: 2}
   m_Metadata:
     m_Items: []
   m_Entries:
-  - rid: 8539414562916007958
-  - rid: 8539414562916007959
-  - rid: 8539414562916007960
-  - rid: 8539414562916008072
+  - rid: 8539414562916007943
+  - rid: 8539414562916007944
+  - rid: 8539414562916007945
+  - rid: 8539414562916008067
+  - rid: 8539414595460661322
   references:
     version: 2
     RefIds:
-    - rid: 8539414562916007958
+    - rid: 8539414562916007943
       type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
       data:
         m_KeyId: 27841609728
         m_Metadata:
           m_Items: []
-        m_Value: Mostrar tiempo real
-    - rid: 8539414562916007959
+        m_Value: Show real time
+    - rid: 8539414562916007944
       type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
       data:
         m_KeyId: 172318605312
         m_Metadata:
           m_Items: []
-        m_Value: Reloj de 24 horas
-    - rid: 8539414562916007960
+        m_Value: 24 hour clock
+    - rid: 8539414562916007945
       type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
       data:
         m_KeyId: 205000622080
         m_Metadata:
           m_Items: []
-        m_Value: 'Mostrar temporizador de caja '
-    - rid: 8539414562916008072
+        m_Value: Show case timer
+    - rid: 8539414562916008067
       type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
       data:
         m_KeyId: 23907795546112
         m_Metadata:
           m_Items: []
-        m_Value: 
+        m_Value: Calculator
+    - rid: 8539414595460661322
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 521087442563072
+        m_Metadata:
+          m_Items: []
+        m_Value: Publish WebPage
